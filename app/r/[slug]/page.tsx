@@ -37,7 +37,7 @@ export default function RestaurantPage({
     .filter((d) => d.popular);
 
   const sections = [
-    ...(popular.length ? [{ title: "Popular", items: popular }] : []),
+    ...(popular.length ? [{ title: "인기 메뉴", items: popular }] : []),
     ...restaurant.menu,
   ];
 
@@ -59,15 +59,15 @@ export default function RestaurantPage({
           <h1 className="text-xl font-bold">{restaurant.name}</h1>
           <p className="mt-0.5 text-sm text-stone-500">{restaurant.tagline}</p>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
-            <span>⭐ {restaurant.rating} ({restaurant.ratingCount.toLocaleString()})</span>
+            <span>⭐ {restaurant.rating} ({restaurant.ratingCount.toLocaleString("ko-KR")})</span>
             <span aria-hidden>·</span>
             <span>{restaurant.cuisine}</span>
             <span aria-hidden>·</span>
             <span>{priceTier(restaurant.priceTier)}</span>
             <span aria-hidden>·</span>
-            <span>🕐 {restaurant.deliveryMinutes}–{restaurant.deliveryMinutes + 10} min</span>
+            <span>🕐 {restaurant.deliveryMinutes}–{restaurant.deliveryMinutes + 10}분</span>
             <span aria-hidden>·</span>
-            <span>{money(restaurant.deliveryFeeCents)} delivery</span>
+            <span>배달비 {money(restaurant.deliveryFeeWon)}</span>
           </div>
         </div>
 
@@ -87,7 +87,7 @@ export default function RestaurantPage({
                       {dish.description}
                     </span>
                     <span className="mt-1.5 block text-sm font-semibold text-stone-800">
-                      {money(dish.basePriceCents)}
+                      {money(dish.basePriceWon)}
                     </span>
                   </span>
                   <span className="relative shrink-0">

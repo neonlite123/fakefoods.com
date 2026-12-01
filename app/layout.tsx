@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FakeFoods — order the feeling, not the food",
+  title: "FakeFoods — 음식 말고, 기분을 주문하세요",
   description:
-    "A simulated food-delivery experience. Browse, order, pay, and track a delivery — none of it is real, and that's the point.",
+    "음식 배달 시뮬레이션이에요. 둘러보고, 주문하고, 결제하고, 배달을 따라가 보세요 — 전부 진짜가 아니고, 그게 핵심이에요.",
 };
 
 export const viewport: Viewport = {
@@ -29,7 +29,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">

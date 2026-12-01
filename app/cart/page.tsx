@@ -38,15 +38,15 @@ export default function CartPage() {
         <Header back="/" />
         <main className="flex flex-col items-center px-6 pt-24 text-center">
           <span className="text-6xl">🛒</span>
-          <h1 className="mt-4 text-xl font-bold">Your cart is empty</h1>
+          <h1 className="mt-4 text-xl font-bold">장바구니가 비어 있어요</h1>
           <p className="mt-1 text-sm text-stone-500">
-            Whatever you&apos;re craving, it&apos;s in here somewhere.
+            뭐가 당기든, 여기 어딘가에 있을 거예요.
           </p>
           <Link
             href="/"
             className="mt-6 rounded-2xl bg-orange-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-orange-600/25"
           >
-            Browse restaurants
+            가게 둘러보기
           </Link>
         </main>
       </div>
@@ -58,9 +58,9 @@ export default function CartPage() {
       <Header back={`/r/${restaurant.slug}`} />
 
       <main className="px-4">
-        <h1 className="mt-6 text-2xl font-bold tracking-tight">Your cart</h1>
+        <h1 className="mt-6 text-2xl font-bold tracking-tight">장바구니</h1>
         <p className="mt-1 text-sm text-stone-500">
-          From <span className="font-semibold text-stone-700">{restaurant.name}</span>
+          <span className="font-semibold text-stone-700">{restaurant.name}</span>에서 담았어요
         </p>
 
         <div className="mt-4 flex flex-col gap-3">
@@ -83,7 +83,7 @@ export default function CartPage() {
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-semibold">{dish.name}</span>
                     <span className="font-semibold">
-                      {money(line.unitPriceCents * line.quantity)}
+                      {money(line.unitPriceWon * line.quantity)}
                     </span>
                   </div>
                   {opts.length > 0 && (
@@ -101,7 +101,7 @@ export default function CartPage() {
                       <button
                         onClick={() => updateQuantity(line.lineId, line.quantity - 1)}
                         className="h-8 w-8 text-lg text-stone-600"
-                        aria-label={`Decrease ${dish.name} quantity`}
+                        aria-label={`${dish.name} 수량 줄이기`}
                       >
                         −
                       </button>
@@ -111,7 +111,7 @@ export default function CartPage() {
                       <button
                         onClick={() => updateQuantity(line.lineId, line.quantity + 1)}
                         className="h-8 w-8 text-lg text-stone-600"
-                        aria-label={`Increase ${dish.name} quantity`}
+                        aria-label={`${dish.name} 수량 늘리기`}
                       >
                         +
                       </button>
@@ -120,7 +120,7 @@ export default function CartPage() {
                       onClick={() => removeLine(line.lineId)}
                       className="text-xs font-medium text-stone-400 hover:text-red-500"
                     >
-                      Remove
+                      삭제
                     </button>
                   </div>
                 </div>
@@ -131,7 +131,7 @@ export default function CartPage() {
 
         {/* tip */}
         <section className="mt-6">
-          <h2 className="font-semibold">Add a tip</h2>
+          <h2 className="font-semibold">라이더 팁</h2>
           <div className="mt-2 flex gap-2">
             {TIP_OPTIONS.map((pct) => (
               <button
@@ -143,7 +143,7 @@ export default function CartPage() {
                     : "bg-white text-stone-600 border-stone-200"
                 }`}
               >
-                {pct === 0 ? "None" : `${pct}%`}
+                {pct === 0 ? "없음" : `${pct}%`}
               </button>
             ))}
           </div>
@@ -151,14 +151,14 @@ export default function CartPage() {
 
         {/* totals */}
         <section className="mt-6 rounded-2xl bg-white border border-stone-200 p-4 text-sm shadow-sm">
-          <Row label="Subtotal" value={money(totals.subtotalCents)} />
-          <Row label="Delivery fee" value={money(totals.deliveryFeeCents)} />
-          <Row label="Service fee" value={money(totals.serviceFeeCents)} />
-          <Row label="Tax" value={money(totals.taxCents)} />
-          <Row label={`Tip (${tipPercent}%)`} value={money(totals.tipCents)} />
+          <Row label="주문 금액" value={money(totals.subtotalWon)} />
+          <Row label="배달비" value={money(totals.deliveryFeeWon)} />
+          <Row label="서비스 이용료" value={money(totals.serviceFeeWon)} />
+          <Row label="세금" value={money(totals.taxWon)} />
+          <Row label={`라이더 팁 (${tipPercent}%)`} value={money(totals.tipWon)} />
           <div className="mt-2 flex items-center justify-between border-t border-stone-100 pt-3 text-base font-bold">
-            <span>Total</span>
-            <span>{money(totals.totalCents)}</span>
+            <span>총 결제 금액</span>
+            <span>{money(totals.totalWon)}</span>
           </div>
         </section>
       </main>
@@ -168,8 +168,8 @@ export default function CartPage() {
           href="/checkout"
           className="mx-auto flex w-full max-w-lg items-center justify-between rounded-2xl bg-orange-600 px-5 py-4 font-semibold text-white shadow-xl shadow-orange-600/30 active:scale-[0.98] transition-transform"
         >
-          <span>Go to checkout</span>
-          <span>{money(totals.totalCents)}</span>
+          <span>주문하러 가기</span>
+          <span>{money(totals.totalWon)}</span>
         </Link>
       </div>
     </div>

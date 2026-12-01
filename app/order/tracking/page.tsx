@@ -58,16 +58,16 @@ export default function TrackingPage() {
         <div className="flex items-start justify-between">
           <div>
             <p className="text-sm text-stone-500">
-              {stage === "delivered" ? "Your order" : "Estimated arrival"}
+              {stage === "delivered" ? "주문하신 음식" : "도착 예정"}
             </p>
             <h1 className="text-3xl font-bold tracking-tight">
               {stage === "delivered" ? (
-                "Delivered 🎉"
+                "배달 완료 🎉"
               ) : (
                 <>
                   {etaClock(order)}
                   <span className="ml-2 align-middle text-base font-semibold text-stone-400">
-                    {mins} min
+                    {mins}분
                   </span>
                 </>
               )}
@@ -77,7 +77,7 @@ export default function TrackingPage() {
             href="/"
             className="mt-1 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-500"
           >
-            Browse
+            둘러보기
           </Link>
         </div>
 
@@ -120,7 +120,7 @@ export default function TrackingPage() {
               </p>
             </div>
             <span className="rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-500">
-              Your driver
+              배달 라이더
             </span>
           </section>
         )}
@@ -135,7 +135,7 @@ export default function TrackingPage() {
               >
                 {m.text}
                 <span className="mt-1 block text-[10px] text-stone-400">
-                  {new Date(m.at).toLocaleTimeString([], {
+                  {new Date(m.at).toLocaleTimeString("ko-KR", {
                     hour: "numeric",
                     minute: "2-digit",
                   })}
@@ -149,8 +149,8 @@ export default function TrackingPage() {
         <section className="mt-4 rounded-2xl bg-white border border-stone-200 p-4 text-sm shadow-sm">
           <p className="font-semibold">{restaurant.name}</p>
           <p className="mt-0.5 text-xs text-stone-500">
-            {order.lines.reduce((n, l) => n + l.quantity, 0)} items · Order {order.id} ·
-            Deliver to {order.address}
+            메뉴 {order.lines.reduce((n, l) => n + l.quantity, 0)}개 · 주문번호 {order.id} ·
+            배달지 {order.address}
           </p>
         </section>
 
@@ -159,7 +159,7 @@ export default function TrackingPage() {
             href="/order/delivered"
             className="mt-5 block w-full rounded-2xl bg-stone-900 px-5 py-4 text-center font-semibold text-white shadow-xl animate-pop-in"
           >
-            Your order has arrived →
+            음식이 도착했어요 →
           </Link>
         )}
       </main>

@@ -17,7 +17,7 @@ export default function DeliveredPage() {
   const completeOrder = useFakeFoods((s) => s.completeOrder);
   const history = useFakeFoods((s) => s.history);
   const thisMonth = history.filter((e) => monthKey(e.at) === monthKey(Date.now()));
-  const monthCents = thisMonth.reduce((sum, e) => sum + e.totalCents, 0);
+  const monthWon = thisMonth.reduce((sum, e) => sum + e.totalWon, 0);
 
   const [feeling, setFeeling] = useState<Feeling | null>(null);
   // hold on to the total for display after completeOrder clears the order
@@ -32,7 +32,7 @@ export default function DeliveredPage() {
 
   const handleFeeling = (f: Feeling) => {
     if (order) {
-      setOrderTotal(order.totalCents);
+      setOrderTotal(order.totalWon);
       setRestaurantName(getRestaurantById(order.restaurantId)?.name ?? "");
       completeOrder(f);
     }
@@ -48,31 +48,28 @@ export default function DeliveredPage() {
             {feeling === "better" ? "😌" : feeling === "still" ? "🫶" : "🍳"}
           </span>
           <h1 className="mt-5 text-2xl font-bold tracking-tight">
-            {feeling === "better" && "That's the whole trick."}
-            {feeling === "still" && "That's okay. Urges take their time."}
-            {feeling === "hungry" && "Then eat! For real."}
+            {feeling === "better" && "그게 비결의 전부예요."}
+            {feeling === "still" && "괜찮아요. 충동은 원래 좀 오래가요."}
+            {feeling === "hungry" && "그럼 드세요! 진짜로요."}
           </h1>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-500">
             {feeling === "better" &&
-              "You gave the craving its full ritual — the browsing, the ordering, the wait — and it passed without costing you anything."}
+              "당기는 마음에 의식을 빠짐없이 치러 줬어요 — 구경하고, 주문하고, 기다리고 — 그리고 돈 한 푼 안 쓰고 지나갔어요."}
             {feeling === "still" &&
-              "You still rode this one out from start to finish, and that counts. If it's still loud in a while, you can always order again — it's free here."}
+              "그래도 이번 충동을 처음부터 끝까지 버텨 냈고, 그건 분명 의미 있어요. 조금 지나서도 계속 아우성이면 언제든 또 주문하면 돼요 — 여긴 공짜니까요."}
             {feeling === "hungry" &&
-              "This app is for cravings, not for hunger. If your body actually needs food, go have a real meal — no app required, no guilt attached."}
+              "이 앱은 '당김'을 위한 거지, 배고픔을 위한 게 아니에요. 몸이 정말 음식을 원한다면 제대로 된 식사를 하세요 — 앱도 필요 없고, 죄책감도 필요 없어요."}
           </p>
 
           {orderTotal !== null && (
             <div className="mt-8 w-full max-w-sm rounded-2xl bg-white border border-stone-200 p-4 text-sm shadow-sm">
               <div className="flex items-center justify-between py-1 text-stone-600">
-                <span>This order ({restaurantName})</span>
-                <span className="font-semibold">{money(orderTotal)} not spent</span>
+                <span>이번 주문 ({restaurantName})</span>
+                <span className="font-semibold">{money(orderTotal)} 안 씀</span>
               </div>
               <div className="flex items-center justify-between border-t border-stone-100 pt-2 mt-1 text-stone-600">
-                <span>
-                  This month · {thisMonth.length} craving
-                  {thisMonth.length === 1 ? "" : "s"}
-                </span>
-                <span className="font-semibold">{money(monthCents)} saved</span>
+                <span>이번 달 · 충동 {thisMonth.length}번</span>
+                <span className="font-semibold">{money(monthWon)} 아낌</span>
               </div>
             </div>
           )}
@@ -82,13 +79,13 @@ export default function DeliveredPage() {
               href="/stats"
               className="rounded-2xl bg-stone-900 px-5 py-4 font-semibold text-white shadow-xl"
             >
-              See your savings →
+              아낀 돈 보러 가기 →
             </Link>
             <Link
               href="/"
               className="rounded-2xl border border-stone-200 bg-white px-5 py-4 font-semibold text-stone-700"
             >
-              Order something else (still fake, still free)
+              다른 것도 주문하기 (여전히 가짜, 여전히 공짜)
             </Link>
           </div>
         </main>
@@ -105,38 +102,38 @@ export default function DeliveredPage() {
           <span className="absolute -right-4 -top-2 text-3xl animate-float-slow">✨</span>
         </div>
         <h1 className="mt-6 text-2xl font-bold tracking-tight animate-pop-in">
-          Delivered.
+          배달 완료.
         </h1>
         <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-stone-600">
-          And here&apos;s the quiet part: nothing was charged, and nothing is at your
-          door. But you did the whole thing — you browsed, you chose, you ordered, you
-          waited, it arrived.
+          그리고 여기서부터는 조용히 말할게요. 결제된 돈도, 문 앞에 놓인 음식도
+          없어요. 그래도 처음부터 끝까지 다 해냈어요 — 둘러보고, 고르고, 주문하고,
+          기다렸고, 결국 도착했죠.
         </p>
         <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-stone-600">
-          The urge got its moment.
+          충동도 충분히 제 시간을 가졌어요.
         </p>
 
         <p className="mt-10 text-sm font-semibold text-stone-700">
-          How are you feeling now?
+          지금 기분은 어때요?
         </p>
         <div className="mt-4 flex w-full max-w-sm flex-col gap-3">
           <button
             onClick={() => handleFeeling("better")}
             className="rounded-2xl bg-stone-900 px-5 py-4 font-semibold text-white shadow-xl active:scale-[0.98] transition-transform"
           >
-            😌 Better — craving's handled
+            😌 나아졌어요 — 이제 안 당겨요
           </button>
           <button
             onClick={() => handleFeeling("still")}
             className="rounded-2xl border border-stone-200 bg-white px-5 py-4 font-semibold text-stone-700 active:scale-[0.98] transition-transform"
           >
-            😕 Still craving a bit
+            😕 아직 조금 당겨요
           </button>
           <button
             onClick={() => handleFeeling("hungry")}
             className="rounded-2xl border border-stone-200 bg-white px-5 py-4 font-semibold text-stone-700 active:scale-[0.98] transition-transform"
           >
-            🍽️ I'm actually hungry
+            🍽️ 사실 진짜 배고파요
           </button>
         </div>
       </main>
