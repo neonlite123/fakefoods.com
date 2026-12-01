@@ -55,8 +55,8 @@ export default function SearchPage() {
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Pizza, ramen, something sweet…"
-              aria-label="Search restaurants and dishes"
+              placeholder="피자, 라멘, 달달한 거…"
+              aria-label="가게와 메뉴 검색"
               className="w-full bg-transparent text-[15px] outline-none placeholder:text-stone-400"
             />
             {hasQuery && (
@@ -65,7 +65,7 @@ export default function SearchPage() {
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-                aria-label="Clear search"
+                aria-label="검색어 지우기"
                 className="text-stone-400 text-sm"
               >
                 ✕
@@ -79,9 +79,9 @@ export default function SearchPage() {
             <p className="text-4xl" aria-hidden>
               🔎
             </p>
-            <p className="mt-3">Search every menu in the city.</p>
+            <p className="mt-3">이 도시의 모든 메뉴를 검색해 보세요.</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {["pizza", "ramen", "tacos", "donuts", "spicy", "cheese"].map((s) => (
+              {["피자", "라멘", "타코", "도넛", "매운", "치즈"].map((s) => (
                 <button
                   key={s}
                   onClick={() => setQuery(s)}
@@ -100,7 +100,7 @@ export default function SearchPage() {
               🤷
             </p>
             <p className="mt-3">
-              Nothing matching “{query.trim()}” — even in a fake city.
+              “{query.trim()}”에 맞는 결과가 없어요 — 가짜 도시인데도요.
             </p>
           </div>
         )}
@@ -108,7 +108,7 @@ export default function SearchPage() {
         {restaurants.length > 0 && (
           <section className="mt-4">
             <h2 className="text-sm font-bold uppercase tracking-wide text-stone-400">
-              Restaurants
+              가게
             </h2>
             <div className="mt-2 flex flex-col gap-2">
               {restaurants.map((r) => (
@@ -127,7 +127,7 @@ export default function SearchPage() {
                     <p className="font-semibold">{r.name}</p>
                     <p className="truncate text-xs text-stone-500">
                       {r.cuisine} · ⭐ {r.rating} · {r.deliveryMinutes}–
-                      {r.deliveryMinutes + 10} min
+                      {r.deliveryMinutes + 10}분
                     </p>
                   </div>
                   <span aria-hidden className="text-stone-300">
@@ -142,7 +142,7 @@ export default function SearchPage() {
         {dishes.length > 0 && (
           <section className="mt-5">
             <h2 className="text-sm font-bold uppercase tracking-wide text-stone-400">
-              Dishes
+              메뉴
             </h2>
             <div className="mt-2 flex flex-col gap-2">
               {dishes.map(({ restaurant, dish }) => (
@@ -160,7 +160,7 @@ export default function SearchPage() {
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{dish.name}</p>
                     <p className="truncate text-xs text-stone-500">
-                      {restaurant.name} · {money(dish.basePriceCents)}
+                      {restaurant.name} · {money(dish.basePriceWon)}
                     </p>
                   </div>
                   <span

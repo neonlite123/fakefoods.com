@@ -1,16 +1,16 @@
 export type OptionGroup = {
   id: string;
-  title: string; // "Size", "Add-ons", "Spice"
+  title: string; // "사이즈", "추가 선택", "맵기"
   type: "single" | "multi";
   required?: boolean;
-  options: { id: string; label: string; priceDeltaCents: number }[];
+  options: { id: string; label: string; priceDeltaWon: number }[];
 };
 
 export type Dish = {
   id: string;
   name: string;
   description: string;
-  basePriceCents: number;
+  basePriceWon: number; // integer KRW
   emoji: string; // placeholder art
   hue: number; // gradient hue for the card art
   popular?: boolean;
@@ -18,7 +18,7 @@ export type Dish = {
 };
 
 export type MenuSection = {
-  title: string; // "Popular", "Mains", "Drinks"...
+  title: string; // "인기 메뉴", "메인", "음료"...
   items: Dish[];
 };
 
@@ -31,9 +31,9 @@ export type Restaurant = {
   rating: number; // cosmetic
   ratingCount: number; // cosmetic
   deliveryMinutes: number; // real-time tracking window
-  deliveryFeeCents: number; // cosmetic
+  deliveryFeeWon: number; // cosmetic, integer KRW
   priceTier: 1 | 2 | 3;
-  tags: string[]; // "Trending", "Late night", etc.
+  tags: string[]; // "요즘 인기", "야식", etc.
   emoji: string;
   hue: number;
   /** Position on the stylized city map (street intersections, 400×300 viewBox). */
@@ -47,7 +47,7 @@ export type CartLine = {
   dishId: string;
   quantity: number;
   selectedOptionIds: string[];
-  unitPriceCents: number; // base + selected option deltas
+  unitPriceWon: number; // base + selected option deltas (KRW)
   note?: string;
 };
 
@@ -75,7 +75,7 @@ export type CravingEntry = {
   at: number; // completed timestamp (ms)
   restaurantId: string;
   restaurantName: string;
-  totalCents: number;
+  totalWon: number;
   feeling: Feeling;
 };
 
@@ -83,12 +83,12 @@ export type SimOrder = {
   id: string;
   restaurantId: string;
   lines: CartLine[];
-  subtotalCents: number;
-  deliveryFeeCents: number;
-  serviceFeeCents: number;
-  taxCents: number;
-  tipCents: number;
-  totalCents: number;
+  subtotalWon: number;
+  deliveryFeeWon: number;
+  serviceFeeWon: number;
+  taxWon: number;
+  tipWon: number;
+  totalWon: number;
   placedAt: number; // local timestamp (ms)
   etaMinutes: number; // real-time delivery window
   driver: Driver;

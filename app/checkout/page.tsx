@@ -8,8 +8,8 @@ import { useFakeFoods } from "@/lib/store";
 import { Header } from "@/components/Header";
 
 const PAYMENT_METHODS = [
-  { id: "ffpay", label: "FakeFoods Pay", detail: "Balance: plenty", emoji: "👛" },
-  { id: "card", label: "Visa •••• 4242", detail: "Card on file", emoji: "💳" },
+  { id: "ffpay", label: "FakeFoods 페이", detail: "잔액: 넉넉함", emoji: "👛" },
+  { id: "card", label: "Visa •••• 4242", detail: "등록된 카드", emoji: "💳" },
 ];
 
 export default function CheckoutPage() {
@@ -22,7 +22,7 @@ export default function CheckoutPage() {
   const totals = useFakeFoods((s) => s.totals)();
   const placeOrder = useFakeFoods((s) => s.placeOrder);
 
-  const [address, setAddress] = useState("Home");
+  const [address, setAddress] = useState("집");
   const [payment, setPayment] = useState("ffpay");
   const [placing, setPlacing] = useState(false);
 
@@ -56,35 +56,35 @@ export default function CheckoutPage() {
       <Header back="/cart" />
 
       <main className="px-4">
-        <h1 className="mt-6 text-2xl font-bold tracking-tight">Checkout</h1>
+        <h1 className="mt-6 text-2xl font-bold tracking-tight">주문하기</h1>
 
         {/* delivery details */}
         <section className="mt-5 rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
-          <h2 className="font-semibold">Delivery details</h2>
+          <h2 className="font-semibold">배달 정보</h2>
           <label className="mt-3 block text-xs font-medium text-stone-500" htmlFor="addr">
-            Deliver to
+            배달 주소
           </label>
           <input
             id="addr"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             className="mt-1 w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-orange-400"
-            placeholder="Home"
+            placeholder="집"
           />
           <div className="mt-3 flex items-center justify-between rounded-xl bg-stone-50 px-3.5 py-3 text-sm">
             <span className="flex items-center gap-2">
               <span>⚡</span>
-              <span className="font-medium">Standard delivery</span>
+              <span className="font-medium">기본 배달</span>
             </span>
             <span className="text-stone-500">
-              {restaurant.deliveryMinutes}–{restaurant.deliveryMinutes + 10} min
+              {restaurant.deliveryMinutes}–{restaurant.deliveryMinutes + 10}분
             </span>
           </div>
         </section>
 
         {/* payment */}
         <section className="mt-4 rounded-2xl bg-white border border-stone-200 p-4 shadow-sm">
-          <h2 className="font-semibold">Payment</h2>
+          <h2 className="font-semibold">결제 수단</h2>
           <div className="mt-3 flex flex-col gap-2">
             {PAYMENT_METHODS.map((pm) => (
               <label
@@ -115,26 +115,26 @@ export default function CheckoutPage() {
         {/* order summary */}
         <section className="mt-4 rounded-2xl bg-white border border-stone-200 p-4 text-sm shadow-sm">
           <h2 className="font-semibold">
-            Order summary <span className="font-normal text-stone-400">· {restaurant.name}</span>
+            주문 요약 <span className="font-normal text-stone-400">· {restaurant.name}</span>
           </h2>
           <div className="mt-2 flex items-center justify-between py-1 text-stone-600">
-            <span>{lines.reduce((n, l) => n + l.quantity, 0)} items</span>
-            <span>{money(totals.subtotalCents)}</span>
+            <span>메뉴 {lines.reduce((n, l) => n + l.quantity, 0)}개</span>
+            <span>{money(totals.subtotalWon)}</span>
           </div>
           <div className="flex items-center justify-between py-1 text-stone-600">
-            <span>Fees, tax & tip</span>
+            <span>배달비·이용료·세금·팁</span>
             <span>
               {money(
-                totals.deliveryFeeCents +
-                  totals.serviceFeeCents +
-                  totals.taxCents +
-                  totals.tipCents
+                totals.deliveryFeeWon +
+                  totals.serviceFeeWon +
+                  totals.taxWon +
+                  totals.tipWon
               )}
             </span>
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-stone-100 pt-3 text-base font-bold">
-            <span>Total</span>
-            <span>{money(totals.totalCents)}</span>
+            <span>총 결제 금액</span>
+            <span>{money(totals.totalWon)}</span>
           </div>
         </section>
       </main>
@@ -148,10 +148,10 @@ export default function CheckoutPage() {
           {placing ? (
             <>
               <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-              Processing payment…
+              결제 처리 중…
             </>
           ) : (
-            <>Place order · {money(totals.totalCents)}</>
+            <>{money(totals.totalWon)} 결제하기</>
           )}
         </button>
       </div>

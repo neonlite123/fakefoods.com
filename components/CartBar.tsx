@@ -11,7 +11,7 @@ export function CartBar() {
   useEffect(() => setMounted(true), []);
   const lines = useFakeFoods((s) => s.lines);
   const count = lines.reduce((sum, l) => sum + l.quantity, 0);
-  const subtotal = lines.reduce((sum, l) => sum + l.unitPriceCents * l.quantity, 0);
+  const subtotal = lines.reduce((sum, l) => sum + l.unitPriceWon * l.quantity, 0);
 
   if (!mounted || count === 0) return null;
 
@@ -25,7 +25,7 @@ export function CartBar() {
           <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white/25 px-1.5 text-sm font-bold">
             {count}
           </span>
-          View cart
+          장바구니 보기
         </span>
         <span className="font-bold">{money(subtotal)}</span>
       </Link>

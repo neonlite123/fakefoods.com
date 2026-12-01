@@ -5,13 +5,13 @@ import type { SimOrder, TrackingStage } from "./types";
 // has progressed like a real one.
 
 export const STAGES: { stage: TrackingStage; label: string; from: number }[] = [
-  { stage: "received", label: "Order received", from: 0 },
-  { stage: "preparing", label: "Restaurant is preparing your order", from: 0.04 },
-  { stage: "driver_assigned", label: "Driver assigned", from: 0.38 },
-  { stage: "picked_up", label: "Order picked up", from: 0.5 },
-  { stage: "on_the_way", label: "On the way", from: 0.56 },
-  { stage: "arriving", label: "Arriving now", from: 0.92 },
-  { stage: "delivered", label: "Delivered", from: 1 },
+  { stage: "received", label: "주문이 접수됐어요", from: 0 },
+  { stage: "preparing", label: "가게에서 음식을 준비하고 있어요", from: 0.04 },
+  { stage: "driver_assigned", label: "라이더가 배정됐어요", from: 0.38 },
+  { stage: "picked_up", label: "라이더가 음식을 픽업했어요", from: 0.5 },
+  { stage: "on_the_way", label: "배달 중이에요", from: 0.56 },
+  { stage: "arriving", label: "곧 도착해요", from: 0.92 },
+  { stage: "delivered", label: "배달 완료", from: 1 },
 ];
 
 /** Progress through the delivery window, 0..1 (can exceed 1 after delivery). */
@@ -40,7 +40,7 @@ export function minutesRemaining(order: SimOrder, now: number): number {
 
 export function etaClock(order: SimOrder): string {
   const eta = new Date(order.placedAt + order.etaMinutes * 60_000);
-  return eta.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return eta.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
 }
 
 /** Driver messages that appear as the delivery progresses. */
@@ -54,12 +54,12 @@ export function driverMessages(
   if (p >= 0.5)
     msgs.push({
       at: t(0.5),
-      text: `Hi! I've got your order from the restaurant — heading your way now. – ${order.driver.name}`,
+      text: `안녕하세요! 가게에서 음식 받았어요 — 지금 바로 출발할게요. – ${order.driver.name}`,
     });
   if (p >= 0.8)
-    msgs.push({ at: t(0.8), text: "Almost there, about 5 minutes out! 🚴" });
+    msgs.push({ at: t(0.8), text: "거의 다 왔어요, 5분 정도면 도착해요! 🚴" });
   if (p >= 0.95)
-    msgs.push({ at: t(0.95), text: "I'm outside! Leaving it at your door. 🙌" });
+    msgs.push({ at: t(0.95), text: "도착했어요! 문 앞에 두고 갈게요. 🙌" });
   return msgs;
 }
 

@@ -54,7 +54,7 @@ export function TrackingMap({
       viewBox="0 0 400 300"
       className="w-full bg-[#eef3ea]"
       role="img"
-      aria-label="Live delivery map"
+      aria-label="실시간 배달 지도"
     >
       {/* water + parks */}
       <rect x="48" y="48" width="54" height="49" rx="6" fill="#d7e6f2" />

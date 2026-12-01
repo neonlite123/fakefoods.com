@@ -32,10 +32,10 @@ export default function BrowsePage() {
 
       <main className="px-4">
         <h1 className="mt-6 text-2xl font-bold tracking-tight">
-          What are you craving?
+          뭐가 당기세요?
         </h1>
         <p className="mt-1 text-sm text-stone-500">
-          Order it. Feel it. Skip the consequences.
+          주문하고, 기분 내고, 뒷감당은 건너뛰세요.
         </p>
 
         {/* search entry — navigates to /search */}
@@ -44,7 +44,7 @@ export default function BrowsePage() {
           className="mt-4 flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-[15px] text-stone-400 shadow-sm"
         >
           <span aria-hidden>🔍</span>
-          Pizza, ramen, something sweet…
+          피자, 라멘, 달달한 거…
         </Link>
 
         {mounted && activeOrder && (
@@ -57,9 +57,9 @@ export default function BrowsePage() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 animate-ping-soft" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400" />
               </span>
-              Your order is on its way
+              주문하신 음식이 오고 있어요
             </span>
-            <span className="text-sm text-stone-300">Track →</span>
+            <span className="text-sm text-stone-300">배달 현황 →</span>
           </Link>
         )}
 
@@ -73,7 +73,7 @@ export default function BrowsePage() {
                 : "bg-white text-stone-600 border-stone-200"
             }`}
           >
-            All
+            전체
           </button>
           {CUISINES.map((c) => (
             <button
@@ -120,16 +120,16 @@ export default function BrowsePage() {
                   </div>
                   <p className="mt-0.5 text-sm text-stone-500">{r.tagline}</p>
                   <p className="mt-1 text-xs font-medium text-stone-400">
-                    Featured: {featuredDish.name}
+                    대표 메뉴: {featuredDish.name}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
                     <span>{r.cuisine}</span>
                     <span aria-hidden>·</span>
                     <span>{priceTier(r.priceTier)}</span>
                     <span aria-hidden>·</span>
-                    <span>🕐 {r.deliveryMinutes}–{r.deliveryMinutes + 10} min</span>
+                    <span>🕐 {r.deliveryMinutes}–{r.deliveryMinutes + 10}분</span>
                     <span aria-hidden>·</span>
-                    <span>{money(r.deliveryFeeCents)} delivery</span>
+                    <span>배달비 {money(r.deliveryFeeWon)}</span>
                   </div>
                   <div className="mt-2 flex gap-1.5">
                     {r.tags.map((t) => (

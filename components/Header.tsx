@@ -21,7 +21,7 @@ export function Header({ back }: { back?: string }) {
           {back && (
             <Link
               href={back}
-              aria-label="Back"
+              aria-label="뒤로 가기"
               className="mr-1 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm border border-stone-200 text-lg"
             >
               ←
@@ -46,18 +46,18 @@ export function Header({ back }: { back?: string }) {
             href="/about"
             className="text-sm text-stone-500 hover:text-stone-800 px-2 py-1"
           >
-            about
+            소개
           </Link>
           <Link
             href="/stats"
-            aria-label="Savings"
+            aria-label="아낀 돈"
             className="flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm border border-stone-200 text-lg"
           >
             💸
           </Link>
           <Link
             href="/cart"
-            aria-label="Cart"
+            aria-label="장바구니"
             className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm border border-stone-200 text-lg"
           >
             🛒
